@@ -1,0 +1,67 @@
+<section class="lb mp-container">
+  <div class="lb__head">
+    <div>
+      <span class="mp-eyebrow"><i class="pi pi-trophy"></i> Зал славы</span>
+      <h1 class="mp-title">Лидеры</h1>
+      <p class="mp-muted">Лучшие результаты среди игроков. Сможете побить рекорд?</p>
+    </div>
+    <div class="lb__actions">
+      <p-button label="Играть" icon="pi pi-play" (onClick)="go('/play')" />
+      <p-button
+        label="Очистить"
+        icon="pi pi-trash"
+        severity="danger"
+        [outlined]="true"
+        [disabled]="entries().length === 0"
+        (onClick)="clear()"
+      />
+    </div>
+  </div>
+
+  <div class="mp-panel lb__table">
+    <p-table
+      [value]="entries()"
+      [rowHover]="true"
+      [tableStyle]="{ 'min-width': '560px' }"
+      responsiveLayout="scroll"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 90px">Место</th>
+          <th>Игрок</th>
+          <th style="width: 120px">Очки</th>
+          <th style="width: 120px">Комбо</th>
+          <th style="width: 170px">Дата</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row let-i="rowIndex">
+        <tr>
+          <td>
+            <span class="rank" [class.rank--top]="i < 3">
+              @if (i < 3) {
+                <i class="pi pi-trophy"></i>
+              }
+              {{ i + 1 }}
+            </span>
+          </td>
+          <td class="player">{{ row.name }}</td>
+          <td class="score">{{ row.score }}</td>
+          <td>{{ row.combo }}</td>
+          <td class="mp-muted">{{ row.date }}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5">
+            <div class="empty">
+              <i class="pi pi-inbox"></i>
+              <span>Пока нет результатов. Сыграйте первым!</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</section>

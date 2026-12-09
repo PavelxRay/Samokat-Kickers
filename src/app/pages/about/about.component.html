@@ -1,0 +1,70 @@
+<section class="about mp-container">
+  <div class="about__hero">
+    <img
+      class="about__logo"
+      src="assets/brand/mospolytech-logo-white.svg"
+      alt="Московский Политех"
+    />
+    <span class="mp-eyebrow"><i class="pi pi-info-circle"></i> Учебный кейс</span>
+    <h1 class="mp-title">О проекте</h1>
+    <p class="mp-muted about__lead">
+      «Коробочки» — интерактивная мини-игра, которая использует механики геймификации для
+      вовлечения пользователя в прикладную задачу: повышение удержания и возвращаемости в
+      экосистеме Московского Политеха.
+    </p>
+  </div>
+
+  <div class="about__grid">
+    <article class="info mp-panel">
+      <span class="mp-eyebrow"><i class="pi pi-flag"></i> Прикладная задача</span>
+      <h2>Зачем нужна игра</h2>
+      <p class="mp-muted">
+        Короткая сессия снижает порог входа, а понятная награда формирует привычку возвращаться.
+        Бонусы столовой и мерч-магазина связывают развлечение с реальной ценностью вуза и
+        повышают вовлечённость пользователей.
+      </p>
+    </article>
+
+    <article class="info mp-panel">
+      <span class="mp-eyebrow"><i class="pi pi-chart-line"></i> Продуктовый контекст</span>
+      <h2>Модель успешных мини-игр</h2>
+      <p class="mp-muted">
+        Решение опирается на механики мини-игр Яндекс Лавки, Сбера и Додо Пиццы: мгновенный старт,
+        ощутимый прогресс, награда за серию и соревновательный элемент.
+      </p>
+    </article>
+  </div>
+
+  <section class="block">
+    <h2 class="block__title">Механики геймификации</h2>
+    <div class="mechanics">
+      @for (item of mechanics; track item.title) {
+        <div class="mechanic mp-panel">
+          <span class="mechanic__icon"><i class="{{ item.icon }}"></i></span>
+          <strong>{{ item.title }}</strong>
+          <span class="mp-muted">{{ item.desc }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="block__title">Технологии</h2>
+    <div class="stack">
+      @for (item of stack; track item.name) {
+        <div class="stack__row">
+          <strong>{{ item.name }}</strong>
+          <span class="mp-muted">{{ item.desc }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="cta mp-panel">
+    <div>
+      <h2>Попробуйте прямо сейчас</h2>
+      <p class="mp-muted">60 секунд, растущие комбо и бонусы экосистемы Московского Политеха.</p>
+    </div>
+    <p-button label="Играть" icon="pi pi-play" size="large" (onClick)="go('/play')" />
+  </section>
+</section>
