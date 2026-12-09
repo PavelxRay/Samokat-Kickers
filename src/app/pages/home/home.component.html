@@ -2,18 +2,26 @@
   <div class="mp-container">
     <div class="hero">
       <div class="hero__content">
-        <span class="mp-eyebrow"><i class="pi pi-bolt"></i> Мини-игра · Московский Политех</span>
+        <span class="mp-eyebrow"
+          ><i class="pi pi-bolt"></i> Мини-игра · Московский Политех</span
+        >
         <h1 class="hero__title mp-title">
           Ловите <span class="mp-gradient-text">коробочки</span><br />
           и собирайте бонусы
         </h1>
         <p class="hero__lead mp-muted">
-          Интерактивная игра экосистемы университета: 60 секунд, растущие комбо и реальные
-          бонусы в столовой и мерч-магазине. Играйте в браузере — на телефоне или компьютере.
+          Интерактивная игра экосистемы университета: 60 секунд, растущие комбо
+          и реальные бонусы в столовой и мерч-магазине. Играйте в браузере — на
+          телефоне или компьютере.
         </p>
 
         <div class="hero__actions">
-          <p-button label="Играть сейчас" icon="pi pi-play" size="large" (onClick)="go('/play')" />
+          <p-button
+            label="Играть сейчас"
+            icon="pi pi-play"
+            size="large"
+            (onClick)="go('/play')"
+          />
           <p-button
             label="Таблица лидеров"
             icon="pi pi-trophy"
@@ -34,8 +42,8 @@
             <span class="stat__label">на раунд</span>
           </div>
           <div class="stat">
-            <span class="stat__value">5</span>
-            <span class="stat__label">уровней наград</span>
+            <span class="stat__value">4</span>
+            <span class="stat__label">уровня наград</span>
           </div>
         </div>
       </div>
@@ -45,7 +53,10 @@
         <div class="float-box float-box--2">★</div>
         <div class="float-box float-box--3">М</div>
         <div class="hero__tray">
-          <img src="assets/brand/mospolytech-logo-white.svg" alt="Московский Политех" />
+          <img
+            src="assets/brand/mospolytech-logo-white.svg"
+            alt="Московский Политех"
+          />
         </div>
       </div>
     </div>
@@ -75,23 +86,6 @@
           </div>
         }
       </div>
-    </section>
-
-    <section class="case mp-panel">
-      <div>
-        <span class="mp-eyebrow">Прикладная задача</span>
-        <h2>Геймификация для вовлечения в экосистему вуза</h2>
-        <p class="mp-muted">
-          Мини-игра по модели Яндекс Лавки и Сбера: короткие сессии, понятная награда и бонусы
-          партнёров повышают удержание и возвращаемость пользователей.
-        </p>
-      </div>
-      <p-button
-        label="О кейсе"
-        icon="pi pi-info-circle"
-        [outlined]="true"
-        (onClick)="go('/about')"
-      />
     </section>
   </div>
 </section>

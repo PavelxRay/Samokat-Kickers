@@ -3,36 +3,29 @@ import { RewardTier } from './models';
 export const REWARD_TIERS: RewardTier[] = [
   {
     minScore: 0,
-    title: 'Стартовый бонус',
-    desc: 'Скидка 5% в столовой Московского Политеха',
-    icon: 'pi pi-box',
-    accent: '#9aa4b8'
-  },
-  {
-    minScore: 120,
     title: 'Бронза',
-    desc: 'Скидка 10% в столовой + стикерпак',
+    desc: 'Скидка 5% в столовой Московского Политеха',
     icon: 'pi pi-shield',
     accent: '#cd7f32'
   },
   {
-    minScore: 280,
+    minScore: 1000,
     title: 'Серебро',
-    desc: 'Скидка 15% + фирменный блокнот',
+    desc: 'Скидка 10% в столовой + стикерпак',
     icon: 'pi pi-star',
     accent: '#c0c7d6'
   },
   {
-    minScore: 480,
+    minScore: 2000,
     title: 'Золото',
-    desc: 'Скидка 20% + мерч Московского Политеха',
+    desc: 'Скидка 15% + фирменный блокнот',
     icon: 'pi pi-gift',
     accent: '#ffb020'
   },
   {
-    minScore: 750,
+    minScore: 3000,
     title: 'Легенда Политеха',
-    desc: 'Максимальный бонус + приглашение на турнир',
+    desc: 'Скидка 20% + мерч Московского Политеха',
     icon: 'pi pi-trophy',
     accent: '#ec2550'
   }
