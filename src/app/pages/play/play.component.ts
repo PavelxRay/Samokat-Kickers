@@ -15,7 +15,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { GAME_DURATION, GameEngine } from '../../core/game-engine';
-import { FallingBox, GameResult, RewardTier } from '../../core/models';
+import { BoxKind, FallingBox, GameResult, RewardTier } from '../../core/models';
 import { getNextReward, getReward } from '../../core/rewards';
 import { ScoreService } from '../../core/score.service';
 
@@ -59,6 +59,12 @@ export class PlayComponent implements AfterViewInit, OnDestroy {
   private lastTime = 0;
   private hudAccum = 0;
   private resizeObserver?: ResizeObserver;
+  private emblem: HTMLImageElement | null = null;
+  private readonly emblemTints: Record<BoxKind, HTMLCanvasElement | null> = {
+    good: null,
+    golden: null,
+    bomb: null
+  };
 
   private readonly loop = (time: number): void => {
     this.raf = requestAnimationFrame(this.loop);
@@ -85,6 +91,7 @@ export class PlayComponent implements AfterViewInit, OnDestroy {
     this.resizeObserver = new ResizeObserver(() => this.resizeCanvas());
     this.resizeObserver.observe(this.stageRef.nativeElement);
     this.resizeCanvas();
+    this.loadEmblem();
 
     this.zone.runOutsideAngular(() => {
       this.raf = requestAnimationFrame(this.loop);
@@ -215,6 +222,36 @@ export class PlayComponent implements AfterViewInit, OnDestroy {
     this.engine.resize(rect.width, rect.height);
   }
 
+  private loadEmblem(): void {
+    const image = new Image();
+    image.onload = () => {
+      this.emblem = image;
+      this.emblemTints.good = this.createEmblemTint('#1a1a1a');
+      this.emblemTints.golden = this.createEmblemTint('#1a1a1a');
+      this.emblemTints.bomb = null;
+    };
+    image.src = 'assets/brand/mospolytech-emblem-white.svg';
+  }
+
+  private createEmblemTint(color: string): HTMLCanvasElement | null {
+    const source = this.emblem;
+    if (!source) {
+      return null;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 240;
+    canvas.height = 200;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      return null;
+    }
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+
   private render(): void {
     const ctx = this.ctx;
     if (!ctx) {
@@ -328,20 +365,52 @@ export class PlayComponent implements AfterViewInit, OnDestroy {
     ctx.strokeStyle = border;
     ctx.stroke();
 
-    if (box.kind === 'good') {
-      ctx.strokeStyle = 'rgba(120, 80, 40, 0.35)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, y + 4);
-      ctx.lineTo(0, y + size - 4);
-      ctx.stroke();
+    if (box.kind === 'bomb') {
+      this.drawWarning(ctx, size);
+    } else {
+      const tint = this.emblemTints[box.kind];
+      if (tint) {
+        const emblemWidth = size * 0.66;
+        const emblemHeight = emblemWidth * (200 / 240);
+        ctx.drawImage(tint, -emblemWidth / 2, -emblemHeight / 2, emblemWidth, emblemHeight);
+      } else {
+        ctx.fillStyle = symbolColor;
+        ctx.font = `900 ${Math.round(size * 0.5)}px Inter, Segoe UI, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(symbol, 0, 1);
+      }
     }
 
-    ctx.fillStyle = symbolColor;
-    ctx.font = `900 ${Math.round(size * 0.5)}px Inter, Segoe UI, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(symbol, 0, 1);
+    ctx.restore();
+  }
+
+  private drawWarning(ctx: CanvasRenderingContext2D, size: number): void {
+    const width = size * 0.54;
+    const height = size * 0.48;
+
+    ctx.save();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(0, -height * 0.6);
+    ctx.lineTo(width * 0.5, height * 0.4);
+    ctx.quadraticCurveTo(width * 0.5, height * 0.52, width * 0.36, height * 0.52);
+    ctx.lineTo(-width * 0.36, height * 0.52);
+    ctx.quadraticCurveTo(-width * 0.5, height * 0.52, -width * 0.5, height * 0.4);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#8b1020';
+    const barWidth = width * 0.1;
+    const barTop = -height * 0.2;
+    const barHeight = height * 0.4;
+    this.roundRect(ctx, -barWidth / 2, barTop, barWidth, barHeight, barWidth / 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, height * 0.32, barWidth * 0.62, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.restore();
   }
