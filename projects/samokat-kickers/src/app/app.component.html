@@ -1,0 +1,105 @@
+<div class="game">
+  <div class="frame" #stage (pointerdown)="onPointer()">
+    <canvas #canvas class="game__canvas"></canvas>
+
+    <header class="hud">
+      <div class="hud__brand">
+        <span class="hud__logo">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#ff2e63" />
+            <path d="M31 15.5a10.5 10.5 0 1 0 0 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="hud__name">
+          <strong>САМОКАТ</strong>
+          <small>KICKERS</small>
+        </div>
+      </div>
+
+      <div class="hud__stats" [class.is-dim]="phase() !== 'playing'">
+        <div class="hud__stat">
+          <span class="hud__money">{{ points() }}<em>б.</em></span>
+          <small>баллов</small>
+        </div>
+        <div class="hud__stat">
+          <span>{{ orders() }}</span>
+          <small>заказов</small>
+        </div>
+      </div>
+
+      <div class="hud__best">
+        <small>рекорд</small>
+        <strong>{{ best() }}</strong>
+      </div>
+    </header>
+
+    @if (phase() === 'ready') {
+      <div class="overlay">
+        <div class="panel">
+          <span class="panel__logo">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#ff2e63" />
+              <path d="M31 15.5a10.5 10.5 0 1 0 0 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h1 class="panel__title">САМОКАТ<span>KICKERS</span></h1>
+          <p class="panel__sub">
+            Курьер прыгает по стенам и собирает заказы. Один тап — один прыжок. Не влетай в шипы.
+          </p>
+          <div class="panel__best">Рекорд <strong>{{ best() }}</strong></div>
+          <div class="panel__cta">Тапни, чтобы начать</div>
+          <p class="panel__hint">Тап · клик · пробел — прыжок к другой стене</p>
+        </div>
+      </div>
+    }
+
+    @if (phase() === 'over') {
+      <div class="overlay overlay--interactive">
+        <div class="panel panel--result">
+          <span class="panel__eyebrow">
+            {{ cause() === 'hazard' ? 'Шипы · доставка прервана' : 'Падение · доставка прервана' }}
+          </span>
+          <div class="panel__score">{{ points() }}<em>б.</em></div>
+          <div class="panel__row">
+            <div><strong>{{ meters() }}</strong><small>метров</small></div>
+            <div><strong>{{ orders() }}</strong><small>заказов</small></div>
+            <div><strong>{{ best() }}</strong><small>рекорд</small></div>
+          </div>
+
+          <div class="prizes">
+            <span class="prizes__title">Выбери приз за баллы</span>
+            @for (prize of prizes; track prize.id) {
+              <button
+                type="button"
+                class="prize"
+                [class.prize--locked]="!isUnlocked(prize)"
+                [class.prize--selected]="selectedPrize() === prize.id"
+                [style.--accent]="prize.accent"
+                [disabled]="!isUnlocked(prize)"
+                (click)="selectPrize(prize)"
+              >
+                <i class="{{ prize.icon }}" aria-hidden="true"></i>
+                <span class="prize__text">
+                  <strong>{{ prize.title }}</strong>
+                  <small>{{ prize.desc }}</small>
+                </span>
+                <span class="prize__req">
+                  @if (!isUnlocked(prize)) {
+                    {{ prize.minPoints }} б.
+                  } @else if (selectedPrize() === prize.id) {
+                    Выбрано
+                  } @else {
+                    Выбрать
+                  }
+                </span>
+              </button>
+            }
+          </div>
+
+          <button type="button" class="panel__cta panel__cta--btn" (click)="start()">Ещё смена</button>
+          <p class="panel__hint">Пробел — заново</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -3,9 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "start": "ng serve samokat-kickers",
+    "build": "ng build samokat-kickers",
+    "start:samokat": "ng serve samokat-kickers",
+    "build:samokat": "ng build samokat-kickers",
+    "start:boxes": "ng serve mospoly-boxes",
+    "build:boxes": "ng build mospoly-boxes",
+    "watch": "ng build samokat-kickers --watch --configuration development",
     "test": "ng test"
   },
   "private": true,
