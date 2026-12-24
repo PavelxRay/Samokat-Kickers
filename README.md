@@ -1,27 +1,64 @@
-# MospolyBoxes
+# Самокат Kickers
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Интерактивная мини-игра с геймификацией для клиентов службы доставки. Учебный проект по дисциплине «Разработка игровых мобильных приложений».
 
-## Development server
+## Прикладная задача
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Повышение лояльности и стимулирование повторных заказов. Клиент за 2–3 минуты проходит игровую смену курьера, собирает заказы, набирает баллы и обменивает их на бонус на следующий заказ (скидку или бесплатную доставку).
 
-## Code scaffolding
+- **Пользователь:** клиенты службы доставки 18–35 лет.
+- **B2B-заказчик:** служба доставки, которая встраивает игру в своё приложение и получает рост вовлечённости и заказов.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Механики геймификации
 
-## Build
+- **Очки и рекорд** — баллы за собранные заказы, личный рекорд сохраняется в `localStorage`.
+- **Серии (комбо)** — серия заказов подряд за 2,8 с даёт множитель ×2 с 4-го заказа и ×3 с 8-го.
+- **Награды и бонусы** — 5 призов с порогами 0/150/300/500/800 баллов: скидка 5%, бесплатная доставка, скидка 10%, скидка 15%, доставка + скидка 10%.
+- **Случайная награда** — золотая посылка выпадает с шансом 12% и даёт 150 баллов вместо 50.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Игровой цикл и управление
 
-## Running unit tests
+Старт → игровая смена → экран результата с выбором приза → «Ещё смена».
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Управление: тап/клик, пробел или стрелка вверх — прыжок к другой стене.
 
-## Running end-to-end tests
+Обратная связь: частицы, всплывающие «+50 ×2», тряска экрана, вспышки прыжка, анимации панелей, экран результата.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Запуск и сборка
 
-## Further help
+Требования: Node.js 18+ и npm.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm install
+npm start        # http://localhost:4200/
+npm run build    # билд в dist/samokat-kickers/browser
+```
+
+## Структура проекта
+
+```
+projects/samokat-kickers/
+  src/app/app.component.*      UI, HUD, стартовый и финальный экраны
+  src/app/game/game.ts         игровая логика: физика, комбо, заказы, шипы
+  src/app/game/prizes.ts       призы и пороги баллов
+  src/app/game/render-world.ts фон и мир
+  src/app/game/render-sprites.ts курьер, посылки, шипы, эффекты
+  src/app/game/types.ts        типы и константы
+  src/index.html               meta, favicon
+  src/styles.scss              глобальные стили
+```
+
+## Технологии
+
+Angular 18, TypeScript, Canvas 2D, SCSS, PrimeIcons (иконки призов). Бэкенд не требуется.
+
+## Оригинальность и этика
+
+- Учебный проект. Не связан с ООО «Самокат» и Kibaa Games (Wall Kickers); названия и образы использованы как референс для учебного кейса.
+- Вся игровая графика и анимации процедурные (Canvas), внешние изображения и спрайты не используются.
+- Иконки призов — PrimeIcons (лицензия MIT), фреймворк Angular (лицензия MIT).
+- Персональные данные не собираются; в `localStorage` хранится только рекорд.
+
+## Автор
+
+Хайдуков П.А., группа 254-334, Московский политехнический университет.
