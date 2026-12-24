@@ -222,12 +222,32 @@
   text-shadow: 0 0 24px rgba(255, 46, 99, 0.6);
 }
 
+.panel__goal {
+  max-width: 300px;
+  margin: 0 auto 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.panel__goal span {
+  padding: 0 2px;
+  font-weight: 800;
+  color: var(--samokat-pink);
+}
+
+.panel__goal strong {
+  font-weight: 800;
+  color: #ffd166;
+}
+
 .panel__sub {
   max-width: 290px;
-  margin: 0 auto 16px;
-  font-size: 14px;
+  margin: 0 auto 14px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .panel__best {
@@ -436,6 +456,10 @@
 }
 
 @media (max-height: 620px) {
+  .panel:not(.panel--result) {
+    padding: 22px 20px 20px;
+  }
+
   .panel--result {
     padding: 12px;
     overflow-y: auto;
