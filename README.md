@@ -2,6 +2,11 @@
 
 Интерактивная мини-игра с геймификацией для клиентов службы доставки. Учебный кейс Московского Политеха по дисциплине «Разработка игровых мобильных приложений».
 
+## Демо
+
+- Игра онлайн: https://pavelxray.github.io/Samokat-Kickers/
+- Исходный код: https://github.com/PavelxRay/Samokat-Kickers
+
 ![Экраны игры](docs/screenshots/strip.png)
 
 ## О проекте
@@ -68,6 +73,8 @@ npm start        # http://localhost:4200/
 npm run build    # билд в dist/samokat-kickers/browser
 ```
 
+Публикация: при push в `main` workflow `.github/workflows/deploy.yml` собирает проект с `--base-href "/Samokat-Kickers/"` и автоматически публикует `dist/samokat-kickers/browser` на GitHub Pages.
+
 ## Структура проекта
 
 ```
@@ -84,6 +91,7 @@ projects/samokat-kickers/
   src/app/game/render-world.ts     фон и мир
   src/app/game/render-sprites.ts   курьер, посылки, шипы, эффекты
   src/app/game/types.ts            типы и константы
+.github/workflows/deploy.yml       сборка и деплой на GitHub Pages
 docs/screenshots/                  скриншоты для README
 ```
 
