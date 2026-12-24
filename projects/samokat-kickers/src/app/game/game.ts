@@ -15,8 +15,11 @@ import {
   WallSide,
   WHITE
 } from './types';
+import type { SoundName } from './sfx';
 
 export class SamokatGame {
+  onSfx: ((name: SoundName) => void) | null = null;
+
   phase: Phase = 'ready';
   width = 390;
   height = 780;
@@ -130,6 +133,7 @@ export class SamokatGame {
     this.shake = Math.min(this.shake + 3.2, 9);
     this.jumpFlash = 1;
     this.burst(p.x, p.y, 10, [WHITE, '#ff8fb0'], 160, 0.35);
+    this.onSfx?.('jump');
   }
 
   update(rawDt: number): void {
@@ -298,6 +302,7 @@ export class SamokatGame {
 
   private hitHazard(): void {
     this.shake = 14;
+    this.onSfx?.('hazard');
     this.burst(this.player.x, this.player.y, 24, ['#ff3355', WHITE, '#ff8fb0'], 300, 0.55);
     this.endGame('hazard');
   }
@@ -308,6 +313,9 @@ export class SamokatGame {
     }
     this.phase = 'over';
     this.deathCause = cause;
+    if (cause === 'fall') {
+      this.onSfx?.('fall');
+    }
     this.shake = Math.max(this.shake, 12);
     this.overAt = Date.now() + 600;
     this.burst(this.player.x, this.player.y, 24, [PINK, WHITE, '#ff8fb0'], 260, 0.5);
@@ -358,6 +366,7 @@ export class SamokatGame {
   }
 
   private collect(pkg: PackageItem): void {
+    const prevMultiplier = Math.min(3, 1 + Math.floor(this.combo / 4));
     this.orders += 1;
     this.combo += 1;
     this.comboTimer = 2.8;
@@ -366,6 +375,10 @@ export class SamokatGame {
     const multiplier = Math.min(3, 1 + Math.floor(this.combo / 4));
     const earned = base * multiplier;
     this.points += earned;
+    this.onSfx?.(pkg.golden ? 'golden' : 'collect');
+    if (multiplier > prevMultiplier) {
+      this.onSfx?.('combo');
+    }
 
     const life = 0.95;
     this.texts.push({

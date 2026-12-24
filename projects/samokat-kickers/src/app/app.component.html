@@ -108,5 +108,22 @@
         <span>не связан с «Самокат» и Kibaa Games</span>
       </footer>
     }
+
+    <button
+      type="button"
+      class="sound"
+      [class.sound--muted]="muted()"
+      (pointerdown)="$event.stopPropagation()"
+      (click)="toggleMute($event)"
+      [attr.aria-label]="muted() ? 'Включить звук' : 'Выключить звук'"
+      [title]="muted() ? 'Включить звук' : 'Выключить звук'"
+    >
+      <i
+        class="pi"
+        [class.pi-volume-up]="!muted()"
+        [class.pi-volume-off]="muted()"
+        aria-hidden="true"
+      ></i>
+    </button>
   </div>
 </div>

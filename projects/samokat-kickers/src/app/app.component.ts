@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { SamokatGame } from './game/game';
 import { Prize, PRIZES } from './game/prizes';
+import { Sfx } from './game/sfx';
 import { renderGame } from './game/render-world';
 import { DeathCause } from './game/types';
 
@@ -38,6 +39,9 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly best = signal(this.loadBest());
   readonly prizes = PRIZES;
   readonly selectedPrize = signal<string | null>(null);
+
+  private readonly sfx = new Sfx();
+  readonly muted = signal(this.sfx.isMuted);
 
   private ctx: CanvasRenderingContext2D | null = null;
   private raf = 0;
@@ -67,6 +71,10 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     }
   };
 
+  constructor() {
+    this.game.onSfx = (name) => this.sfx.play(name);
+  }
+
   ngAfterViewInit(): void {
     this.resizeObserver = new ResizeObserver(() => this.resizeCanvas());
     this.resizeObserver.observe(this.stageRef.nativeElement);
@@ -80,18 +88,24 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     cancelAnimationFrame(this.raf);
     this.resizeObserver?.disconnect();
+    this.sfx.dispose();
   }
 
   @HostListener('window:keydown', ['$event'])
   onKey(event: KeyboardEvent): void {
-    if (event.code === 'Space' || event.code === 'ArrowUp') {
-      event.preventDefault();
-      if (this.phase() === 'over') {
-        this.start();
-        return;
-      }
-      this.press();
+    if (event.code !== 'Space' && event.code !== 'ArrowUp') {
+      return;
     }
+    if ((event.target as HTMLElement | null)?.closest('button')) {
+      return;
+    }
+    event.preventDefault();
+    this.sfx.unlock();
+    if (this.phase() === 'over') {
+      this.start();
+      return;
+    }
+    this.press();
   }
 
   onPointer(): void {
@@ -99,6 +113,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   }
 
   private press(): void {
+    this.sfx.unlock();
     if (this.phase() === 'playing') {
       this.game.tap();
       return;
@@ -109,12 +124,14 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   }
 
   start(): void {
+    this.sfx.unlock();
     this.game.start();
     this.phase.set('playing');
     this.selectedPrize.set(null);
     this.lastTime = 0;
     this.hudAccum = 0;
     this.syncHud();
+    this.sfx.play('start');
   }
 
   private onGameOver(): void {
@@ -126,6 +143,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     if (finalPoints > this.best()) {
       this.best.set(finalPoints);
       this.saveBest(finalPoints);
+      window.setTimeout(() => this.sfx.play('record'), 320);
     }
   }
 
@@ -136,6 +154,18 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   selectPrize(prize: Prize): void {
     if (this.isUnlocked(prize)) {
       this.selectedPrize.set(prize.id);
+      this.sfx.unlock();
+      this.sfx.play('prize');
+    }
+  }
+
+  toggleMute(event: Event): void {
+    event.stopPropagation();
+    this.sfx.unlock();
+    const muted = this.sfx.toggle();
+    this.muted.set(muted);
+    if (!muted) {
+      this.sfx.play('prize');
     }
   }
 
