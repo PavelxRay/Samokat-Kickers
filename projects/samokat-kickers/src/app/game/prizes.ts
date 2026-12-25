@@ -12,7 +12,7 @@ export const PRIZES: Prize[] = [
     id: 'discount-5',
     title: 'Скидка 5%',
     desc: 'на категорию «Продукты»',
-    icon: 'pi pi-percent',
+    icon: 'pi pi-percentage',
     minPoints: 0,
     accent: '#ff8fb0'
   },
